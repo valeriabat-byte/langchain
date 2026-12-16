@@ -1,0 +1,28 @@
+{
+  "name": "langchain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "watch": "node --watch --env-file=.env ./main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "dependencies": {
+    "@langchain/google": "^0.2.21",
+    "langchain": "^1.6.12"
+  },
+  "devDependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
