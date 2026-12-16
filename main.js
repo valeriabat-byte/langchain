@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { ChatGoogle } from '@langchain/google';
 import { HumanMessage } from 'langchain';
+import { getWeatherTool } from './tools/weatherTool.js';
 
 //setup del modello
 const model = new ChatGoogle({
@@ -19,3 +20,5 @@ messages.push(response2);
 
 //console.log(messages);
 messages.forEach((m) => console.log(m.content));
+
+const modelWithTools = model.bindTools([getWeatherTool]);
