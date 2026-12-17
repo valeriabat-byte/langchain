@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { ChatGoogle } from '@langchain/google';
 import { ChatOpenRouter } from '@langchain/openrouter';
-import { HumanMessage, AIMessage, createAgent } from 'langchain';
+import { HumanMessage, AIMessage, createAgent, toolStrategy } from 'langchain';
 import { getWeatherTool } from './tools/weatherTool.js';
 
 //setup del modello
@@ -18,14 +18,38 @@ const model2 = new ChatOpenRouter({
 const agent = createAgent({
     model: model2,
     tools: [getWeatherTool],
-    systemPrompt: 'Sei un agente cordiale, rispondi in italiano'
+    systemPrompt: 'Sei un agente cordiale, rispondi in italiano',
+    responseFormat: toolStrategy({
+        type: 'object',
+        properties: {
+            forecasts: {
+                type: 'array',
+                description: 'Elenco delle previsioni meteo per ciascuna città richiesta',
+                items: {
+                    type: 'object',
+                    properties: {
+                        city: {
+                            type: 'string',
+                            description: 'Nome della città richiesta'
+                        },
+                        result: {
+                            type: 'string',
+                            description: 'Il risultato delle condizioni meteo'
+                        }
+                    },
+                    required: ['city', 'result']
+                }
+            }
+        },
+        required: ['forecasts']
+    })
 });
 
 //conversazione
-const firstMessage = [new HumanMessage('Che tempo fa a Bergamo e Torino?')];
+const firstMessage = [new HumanMessage('Che tempo fa a Torino?')];
 const response = await agent.invoke({ messages: firstMessage });
-const finalResponse = response.messages.at(-1).content;                     //lo trasforma in un array di messaggi
-//const finalResponse2 = JSON.stringify(finalResponse.structuredResponse)
-console.log(finalResponse);
+//const finalResponse = response.messages.at(-1).content;                     //lo trasforma in un array di messaggi
+const finalResponse2 = JSON.stringify(response.structuredResponse);
+console.log(finalResponse2);
 
 //messages.forEach((m) => console.log(m.content));
