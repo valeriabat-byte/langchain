@@ -1,6 +1,6 @@
 import { tool } from 'langchain';
 
-function getWeather() {
+function getWeather({ city }) {
     return 'A Bergamo splende sempre il sole'
 };
 export const getWeatherTool = tool(getWeather, {
